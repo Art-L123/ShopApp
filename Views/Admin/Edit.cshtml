@@ -1,0 +1,32 @@
+@model ShopApp.Models.Product
+@{
+    ViewData["Title"] = "Изменить товар";
+}
+<h1 class="h3 mb-3">Изменить товар</h1>
+
+<form method="post" asp-action="Edit" enctype="multipart/form-data" class="card shadow-sm p-4 mx-auto" style="max-width: 640px;">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Название</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label">Цена, ₽</label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label">Описание</label>
+        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Текущее фото</label>
+        <div><img src="@Model.ImagePath" height="90" class="rounded mb-2" alt="" /></div>
+        <input type="file" name="imageFile" class="form-control" accept="image/*" />
+        <div class="form-text">Если не выбрать файл, фото не изменится.</div>
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+</form>

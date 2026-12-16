@@ -1,0 +1,12 @@
+@model ShopApp.Models.Product
+@{
+    ViewData["Title"] = "Удалить товар";
+}
+<h1 class="h3 mb-3">Удалить товар</h1>
+<div class="card shadow-sm p-4 mx-auto" style="max-width: 640px;">
+    <p>Вы уверены, что хотите удалить товар <strong>@Model.Name</strong> (@(Model.Price.ToString("N2")) ₽)?</p>
+    <form method="post" asp-action="Delete" asp-route-id="@Model.Id" class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Удалить</button>
+        <a asp-action="Products" class="btn btn-outline-secondary">Отмена</a>
+    </form>
+</div>

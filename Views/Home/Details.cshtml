@@ -1,0 +1,15 @@
+@model ShopApp.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+<div class="row g-4 align-items-start">
+    <div class="col-md-5">
+        <img src="@Model.ImagePath" class="img-fluid rounded-3 shadow-sm" alt="@Model.Name" />
+    </div>
+    <div class="col-md-7">
+        <h1 class="h3 fw-bold">@Model.Name</h1>
+        <div class="price display-6 mb-3">@(Model.Price.ToString("N2")) ₽</div>
+        <p>@Model.Description</p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">&larr; Назад к витрине</a>
+    </div>
+</div>

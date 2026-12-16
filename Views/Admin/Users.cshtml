@@ -1,0 +1,33 @@
+@model List<ShopApp.ViewModels.UserViewModel>
+@{
+    ViewData["Title"] = "Пользователи";
+}
+<h1 class="h3 mb-3">Пользователи</h1>
+
+<table class="table table-hover align-middle bg-white shadow-sm rounded-3 overflow-hidden">
+    <thead class="table-light">
+        <tr>
+            <th>E-mail</th>
+            <th>Имя</th>
+            <th>Роли</th>
+            <th class="text-end">Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.User.Email</td>
+            <td>@item.User.FullName</td>
+            <td>@string.Join(", ", item.Roles)</td>
+            <td class="text-end">
+                <a asp-action="EditUser" asp-route-id="@item.User.Id" class="btn btn-sm btn-outline-primary">Изменить</a>
+                <form method="post" asp-action="DeleteUser" asp-route-id="@item.User.Id" class="d-inline"
+                      onsubmit="return confirm('Удалить пользователя @item.User.Email?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
